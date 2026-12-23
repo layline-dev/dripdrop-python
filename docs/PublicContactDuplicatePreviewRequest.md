@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**contacts** | [**List[Contact]**](Contact.md) |  | 
+**contacts** | [**List[PublicContact]**](PublicContact.md) |  |
 
 ## Example
 
@@ -25,5 +25,4 @@ public_contact_duplicate_preview_request_dict = public_contact_duplicate_preview
 public_contact_duplicate_preview_request_from_dict = PublicContactDuplicatePreviewRequest.from_dict(public_contact_duplicate_preview_request_dict)
 ```
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
-
 

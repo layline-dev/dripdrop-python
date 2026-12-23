@@ -15,18 +15,20 @@ from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
-from pydantic import Field, StrictInt, StrictStr
+from pydantic import Field, StrictInt, StrictStr, field_validator
 from typing import Optional
 from typing_extensions import Annotated
 from uuid import UUID
-from dripdrop.models.contact import Contact
-from dripdrop.models.paginated_contact_list import PaginatedContactList
+from dripdrop.models.contact_opt_out_request import ContactOptOutRequest
 from dripdrop.models.paginated_duplicate_cluster_list import PaginatedDuplicateClusterList
-from dripdrop.models.patched_contact import PatchedContact
+from dripdrop.models.paginated_public_contact_list import PaginatedPublicContactList
+from dripdrop.models.patched_public_contact import PatchedPublicContact
+from dripdrop.models.public_contact import PublicContact
 from dripdrop.models.public_contact_bulk_create_request import PublicContactBulkCreateRequest
 from dripdrop.models.public_contact_bulk_create_response import PublicContactBulkCreateResponse
 from dripdrop.models.public_contact_duplicate_preview_request import PublicContactDuplicatePreviewRequest
 from dripdrop.models.public_contact_duplicate_preview_response import PublicContactDuplicatePreviewResponse
+from dripdrop.models.public_contact_opt_out_response import PublicContactOptOutResponse
 
 from dripdrop.api_client import ApiClient, RequestSerialized
 from dripdrop.api_response import ApiResponse
@@ -293,8 +295,8 @@ class ContactsApi:
             _default_content_type = (
                 self.api_client.select_header_content_type(
                     [
-                        'application/json', 
-                        'application/x-www-form-urlencoded', 
+                        'application/json',
+                        'application/x-www-form-urlencoded',
                         'multipart/form-data'
                     ]
                 )
@@ -328,7 +330,7 @@ class ContactsApi:
     @validate_call
     def create(
         self,
-        contact: Contact,
+        public_contact: PublicContact,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -341,13 +343,13 @@ class ContactsApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> Contact:
+    ) -> PublicContact:
         """Create a contact
 
         Create a new contact with optional email and phone number.
 
-        :param contact: (required)
-        :type contact: Contact
+        :param public_contact: (required)
+        :type public_contact: PublicContact
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -371,7 +373,7 @@ class ContactsApi:
         """ # noqa: E501
 
         _param = self._create_serialize(
-            contact=contact,
+            public_contact=public_contact,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -379,7 +381,7 @@ class ContactsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '201': "Contact",
+            '201': "PublicContact",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -395,7 +397,7 @@ class ContactsApi:
     @validate_call
     def create_with_http_info(
         self,
-        contact: Contact,
+        public_contact: PublicContact,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -408,13 +410,13 @@ class ContactsApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[Contact]:
+    ) -> ApiResponse[PublicContact]:
         """Create a contact
 
         Create a new contact with optional email and phone number.
 
-        :param contact: (required)
-        :type contact: Contact
+        :param public_contact: (required)
+        :type public_contact: PublicContact
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -438,7 +440,7 @@ class ContactsApi:
         """ # noqa: E501
 
         _param = self._create_serialize(
-            contact=contact,
+            public_contact=public_contact,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -446,7 +448,7 @@ class ContactsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '201': "Contact",
+            '201': "PublicContact",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -462,7 +464,7 @@ class ContactsApi:
     @validate_call
     def create_without_preload_content(
         self,
-        contact: Contact,
+        public_contact: PublicContact,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -480,8 +482,8 @@ class ContactsApi:
 
         Create a new contact with optional email and phone number.
 
-        :param contact: (required)
-        :type contact: Contact
+        :param public_contact: (required)
+        :type public_contact: PublicContact
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -505,7 +507,7 @@ class ContactsApi:
         """ # noqa: E501
 
         _param = self._create_serialize(
-            contact=contact,
+            public_contact=public_contact,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -513,7 +515,7 @@ class ContactsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '201': "Contact",
+            '201': "PublicContact",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -524,7 +526,7 @@ class ContactsApi:
 
     def _create_serialize(
         self,
-        contact,
+        public_contact,
         _request_auth,
         _content_type,
         _headers,
@@ -550,8 +552,8 @@ class ContactsApi:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if contact is not None:
-            _body_params = contact
+        if public_contact is not None:
+            _body_params = public_contact
 
 
         # set the HTTP header `Accept`
@@ -569,8 +571,8 @@ class ContactsApi:
             _default_content_type = (
                 self.api_client.select_header_content_type(
                     [
-                        'application/json', 
-                        'application/x-www-form-urlencoded', 
+                        'application/json',
+                        'application/x-www-form-urlencoded',
                         'multipart/form-data'
                     ]
                 )
@@ -1099,8 +1101,8 @@ class ContactsApi:
             _default_content_type = (
                 self.api_client.select_header_content_type(
                     [
-                        'application/json', 
-                        'application/x-www-form-urlencoded', 
+                        'application/json',
+                        'application/x-www-form-urlencoded',
                         'multipart/form-data'
                     ]
                 )
@@ -1464,7 +1466,7 @@ class ContactsApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> PaginatedContactList:
+    ) -> PaginatedPublicContactList:
         """List contacts
 
         Retrieve a paginated list of contacts for your account.
@@ -1511,7 +1513,7 @@ class ContactsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "PaginatedContactList",
+            '200': "PaginatedPublicContactList",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1543,7 +1545,7 @@ class ContactsApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[PaginatedContactList]:
+    ) -> ApiResponse[PaginatedPublicContactList]:
         """List contacts
 
         Retrieve a paginated list of contacts for your account.
@@ -1590,7 +1592,7 @@ class ContactsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "PaginatedContactList",
+            '200': "PaginatedPublicContactList",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1669,7 +1671,7 @@ class ContactsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "PaginatedContactList",
+            '200': "PaginatedPublicContactList",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1760,10 +1762,10 @@ class ContactsApi:
 
 
     @validate_call
-    def partial_update(
+    def opt_out_create(
         self,
         uuid: UUID,
-        patched_contact: Optional[PatchedContact] = None,
+        contact_opt_out_request: ContactOptOutRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1776,15 +1778,15 @@ class ContactsApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> Contact:
-        """Patch a contact
+    ) -> PublicContactOptOutResponse:
+        """Opt out a contact
 
-        Update specific fields on an existing contact.
+        Manually opt a contact out of email and/or SMS.  Records an account-wide suppression on the contact's primary email address and/or phone number. The suppression is **address-scoped**: every contact sharing the address is affected, and their active flow enrollments are unsubscribed (per your account's opt-out enrollment handling setting).  This is **one-way**: there is no API to revoke an opt-out. It is also idempotent — repeating the request reports `already_opted_out`. A contact with no saved address for a requested channel reports `no_address`.
 
         :param uuid: (required)
         :type uuid: UUID
-        :param patched_contact:
-        :type patched_contact: PatchedContact
+        :param contact_opt_out_request: (required)
+        :type contact_opt_out_request: ContactOptOutRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1807,9 +1809,9 @@ class ContactsApi:
         :return: Returns the result object.
         """ # noqa: E501
 
-        _param = self._partial_update_serialize(
+        _param = self._opt_out_create_serialize(
             uuid=uuid,
-            patched_contact=patched_contact,
+            contact_opt_out_request=contact_opt_out_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1817,7 +1819,7 @@ class ContactsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Contact",
+            '200': "PublicContactOptOutResponse",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1831,10 +1833,10 @@ class ContactsApi:
 
 
     @validate_call
-    def partial_update_with_http_info(
+    def opt_out_create_with_http_info(
         self,
         uuid: UUID,
-        patched_contact: Optional[PatchedContact] = None,
+        contact_opt_out_request: ContactOptOutRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1847,15 +1849,15 @@ class ContactsApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[Contact]:
-        """Patch a contact
+    ) -> ApiResponse[PublicContactOptOutResponse]:
+        """Opt out a contact
 
-        Update specific fields on an existing contact.
+        Manually opt a contact out of email and/or SMS.  Records an account-wide suppression on the contact's primary email address and/or phone number. The suppression is **address-scoped**: every contact sharing the address is affected, and their active flow enrollments are unsubscribed (per your account's opt-out enrollment handling setting).  This is **one-way**: there is no API to revoke an opt-out. It is also idempotent — repeating the request reports `already_opted_out`. A contact with no saved address for a requested channel reports `no_address`.
 
         :param uuid: (required)
         :type uuid: UUID
-        :param patched_contact:
-        :type patched_contact: PatchedContact
+        :param contact_opt_out_request: (required)
+        :type contact_opt_out_request: ContactOptOutRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1878,9 +1880,9 @@ class ContactsApi:
         :return: Returns the result object.
         """ # noqa: E501
 
-        _param = self._partial_update_serialize(
+        _param = self._opt_out_create_serialize(
             uuid=uuid,
-            patched_contact=patched_contact,
+            contact_opt_out_request=contact_opt_out_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1888,7 +1890,7 @@ class ContactsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Contact",
+            '200': "PublicContactOptOutResponse",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1902,10 +1904,10 @@ class ContactsApi:
 
 
     @validate_call
-    def partial_update_without_preload_content(
+    def opt_out_create_without_preload_content(
         self,
         uuid: UUID,
-        patched_contact: Optional[PatchedContact] = None,
+        contact_opt_out_request: ContactOptOutRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1919,14 +1921,14 @@ class ContactsApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """Patch a contact
+        """Opt out a contact
 
-        Update specific fields on an existing contact.
+        Manually opt a contact out of email and/or SMS.  Records an account-wide suppression on the contact's primary email address and/or phone number. The suppression is **address-scoped**: every contact sharing the address is affected, and their active flow enrollments are unsubscribed (per your account's opt-out enrollment handling setting).  This is **one-way**: there is no API to revoke an opt-out. It is also idempotent — repeating the request reports `already_opted_out`. A contact with no saved address for a requested channel reports `no_address`.
 
         :param uuid: (required)
         :type uuid: UUID
-        :param patched_contact:
-        :type patched_contact: PatchedContact
+        :param contact_opt_out_request: (required)
+        :type contact_opt_out_request: ContactOptOutRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1949,9 +1951,9 @@ class ContactsApi:
         :return: Returns the result object.
         """ # noqa: E501
 
-        _param = self._partial_update_serialize(
+        _param = self._opt_out_create_serialize(
             uuid=uuid,
-            patched_contact=patched_contact,
+            contact_opt_out_request=contact_opt_out_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1959,7 +1961,7 @@ class ContactsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Contact",
+            '200': "PublicContactOptOutResponse",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1968,10 +1970,10 @@ class ContactsApi:
         return response_data.response
 
 
-    def _partial_update_serialize(
+    def _opt_out_create_serialize(
         self,
         uuid,
-        patched_contact,
+        contact_opt_out_request,
         _request_auth,
         _content_type,
         _headers,
@@ -1999,8 +2001,8 @@ class ContactsApi:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if patched_contact is not None:
-            _body_params = patched_contact
+        if contact_opt_out_request is not None:
+            _body_params = contact_opt_out_request
 
 
         # set the HTTP header `Accept`
@@ -2018,8 +2020,299 @@ class ContactsApi:
             _default_content_type = (
                 self.api_client.select_header_content_type(
                     [
-                        'application/json', 
-                        'application/x-www-form-urlencoded', 
+                        'application/json',
+                        'application/x-www-form-urlencoded',
+                        'multipart/form-data'
+                    ]
+                )
+            )
+            if _default_content_type is not None:
+                _header_params['Content-Type'] = _default_content_type
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'ApiKeyAuth'
+        ]
+
+        return self.api_client.param_serialize(
+            method='POST',
+            resource_path='/v1/contacts/{uuid}/opt-out/',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def partial_update(
+        self,
+        uuid: UUID,
+        patched_public_contact: Optional[PatchedPublicContact] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> PublicContact:
+        """Patch a contact
+
+        Update specific fields on an existing contact.
+
+        :param uuid: (required)
+        :type uuid: UUID
+        :param patched_public_contact:
+        :type patched_public_contact: PatchedPublicContact
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._partial_update_serialize(
+            uuid=uuid,
+            patched_public_contact=patched_public_contact,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "PublicContact",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def partial_update_with_http_info(
+        self,
+        uuid: UUID,
+        patched_public_contact: Optional[PatchedPublicContact] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[PublicContact]:
+        """Patch a contact
+
+        Update specific fields on an existing contact.
+
+        :param uuid: (required)
+        :type uuid: UUID
+        :param patched_public_contact:
+        :type patched_public_contact: PatchedPublicContact
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._partial_update_serialize(
+            uuid=uuid,
+            patched_public_contact=patched_public_contact,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "PublicContact",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def partial_update_without_preload_content(
+        self,
+        uuid: UUID,
+        patched_public_contact: Optional[PatchedPublicContact] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Patch a contact
+
+        Update specific fields on an existing contact.
+
+        :param uuid: (required)
+        :type uuid: UUID
+        :param patched_public_contact:
+        :type patched_public_contact: PatchedPublicContact
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._partial_update_serialize(
+            uuid=uuid,
+            patched_public_contact=patched_public_contact,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "PublicContact",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _partial_update_serialize(
+        self,
+        uuid,
+        patched_public_contact,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if uuid is not None:
+            _path_params['uuid'] = uuid
+        # process the query parameters
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+        if patched_public_contact is not None:
+            _body_params = patched_public_contact
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+        # set the HTTP header `Content-Type`
+        if _content_type:
+            _header_params['Content-Type'] = _content_type
+        else:
+            _default_content_type = (
+                self.api_client.select_header_content_type(
+                    [
+                        'application/json',
+                        'application/x-www-form-urlencoded',
                         'multipart/form-data'
                     ]
                 )
@@ -2066,7 +2359,7 @@ class ContactsApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> Contact:
+    ) -> PublicContact:
         """Get a contact
 
         Retrieve a single contact by UUID.
@@ -2104,7 +2397,7 @@ class ContactsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Contact",
+            '200': "PublicContact",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -2133,7 +2426,7 @@ class ContactsApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[Contact]:
+    ) -> ApiResponse[PublicContact]:
         """Get a contact
 
         Retrieve a single contact by UUID.
@@ -2171,7 +2464,7 @@ class ContactsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Contact",
+            '200': "PublicContact",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -2238,7 +2531,7 @@ class ContactsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Contact",
+            '200': "PublicContact",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -2315,7 +2608,7 @@ class ContactsApi:
     def update(
         self,
         uuid: UUID,
-        contact: Contact,
+        public_contact: PublicContact,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2328,15 +2621,15 @@ class ContactsApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> Contact:
+    ) -> PublicContact:
         """Update a contact
 
         Replace all fields on an existing contact.
 
         :param uuid: (required)
         :type uuid: UUID
-        :param contact: (required)
-        :type contact: Contact
+        :param public_contact: (required)
+        :type public_contact: PublicContact
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2361,7 +2654,7 @@ class ContactsApi:
 
         _param = self._update_serialize(
             uuid=uuid,
-            contact=contact,
+            public_contact=public_contact,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2369,7 +2662,7 @@ class ContactsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Contact",
+            '200': "PublicContact",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -2386,7 +2679,7 @@ class ContactsApi:
     def update_with_http_info(
         self,
         uuid: UUID,
-        contact: Contact,
+        public_contact: PublicContact,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2399,15 +2692,15 @@ class ContactsApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[Contact]:
+    ) -> ApiResponse[PublicContact]:
         """Update a contact
 
         Replace all fields on an existing contact.
 
         :param uuid: (required)
         :type uuid: UUID
-        :param contact: (required)
-        :type contact: Contact
+        :param public_contact: (required)
+        :type public_contact: PublicContact
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2432,7 +2725,7 @@ class ContactsApi:
 
         _param = self._update_serialize(
             uuid=uuid,
-            contact=contact,
+            public_contact=public_contact,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2440,7 +2733,7 @@ class ContactsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Contact",
+            '200': "PublicContact",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -2457,7 +2750,7 @@ class ContactsApi:
     def update_without_preload_content(
         self,
         uuid: UUID,
-        contact: Contact,
+        public_contact: PublicContact,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2477,8 +2770,8 @@ class ContactsApi:
 
         :param uuid: (required)
         :type uuid: UUID
-        :param contact: (required)
-        :type contact: Contact
+        :param public_contact: (required)
+        :type public_contact: PublicContact
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2503,7 +2796,7 @@ class ContactsApi:
 
         _param = self._update_serialize(
             uuid=uuid,
-            contact=contact,
+            public_contact=public_contact,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2511,7 +2804,7 @@ class ContactsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Contact",
+            '200': "PublicContact",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -2523,7 +2816,7 @@ class ContactsApi:
     def _update_serialize(
         self,
         uuid,
-        contact,
+        public_contact,
         _request_auth,
         _content_type,
         _headers,
@@ -2551,8 +2844,8 @@ class ContactsApi:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if contact is not None:
-            _body_params = contact
+        if public_contact is not None:
+            _body_params = public_contact
 
 
         # set the HTTP header `Accept`
@@ -2570,8 +2863,8 @@ class ContactsApi:
             _default_content_type = (
                 self.api_client.select_header_content_type(
                     [
-                        'application/json', 
-                        'application/x-www-form-urlencoded', 
+                        'application/json',
+                        'application/x-www-form-urlencoded',
                         'multipart/form-data'
                     ]
                 )

@@ -5,8 +5,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**created** | [**List[Contact]**](Contact.md) |  | 
-**skipped** | **List[Dict[str, object]]** |  | [optional] 
+**created** | [**List[PublicContact]**](PublicContact.md) |  |
+**skipped** | **List[Dict[str, object]]** |  | [optional]
 
 ## Example
 
@@ -26,5 +26,4 @@ public_contact_bulk_create_response_dict = public_contact_bulk_create_response_i
 public_contact_bulk_create_response_from_dict = PublicContactBulkCreateResponse.from_dict(public_contact_bulk_create_response_dict)
 ```
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
-
 

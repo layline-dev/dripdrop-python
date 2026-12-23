@@ -19,8 +19,8 @@ import json
 
 from pydantic import BaseModel, ConfigDict
 from typing import Any, ClassVar, Dict, List, Optional
-from dripdrop.models.contact import Contact
 from dripdrop.models.on_duplicate_enum import OnDuplicateEnum
+from dripdrop.models.public_contact import PublicContact
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -28,7 +28,7 @@ class PublicContactBulkCreateRequest(BaseModel):
     """
     PublicContactBulkCreateRequest
     """ # noqa: E501
-    contacts: List[Contact]
+    contacts: List[PublicContact]
     on_duplicate: Optional[OnDuplicateEnum] = None
     __properties: ClassVar[List[str]] = ["contacts", "on_duplicate"]
 
@@ -90,7 +90,7 @@ class PublicContactBulkCreateRequest(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "contacts": [Contact.from_dict(_item) for _item in obj["contacts"]] if obj.get("contacts") is not None else None,
+            "contacts": [PublicContact.from_dict(_item) for _item in obj["contacts"]] if obj.get("contacts") is not None else None,
             "on_duplicate": obj.get("on_duplicate")
         })
         return _obj

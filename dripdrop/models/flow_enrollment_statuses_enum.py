@@ -20,7 +20,7 @@ from typing_extensions import Self
 
 class FlowEnrollmentStatusesEnum(int, Enum):
     """
-    * `0` - Not Started * `1` - Active * `2` - Paused * `3` - Error * `4` - Completed * `5` - Processing * `6` - Unsubscribed
+    * `0` - Not Started * `1` - Active * `2` - Paused * `3` - Error * `4` - Completed * `5` - Processing * `6` - Unsubscribed * `7` - Replied
     """
 
     """
@@ -33,6 +33,7 @@ class FlowEnrollmentStatusesEnum(int, Enum):
     NUMBER_4 = 4
     NUMBER_5 = 5
     NUMBER_6 = 6
+    NUMBER_7 = 7
 
     @classmethod
     def from_json(cls, json_str: str) -> Self:

@@ -15,13 +15,13 @@ from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
-from pydantic import Field, StrictInt, StrictStr
+from pydantic import Field, StrictInt, StrictStr, field_validator
 from typing import Optional
 from typing_extensions import Annotated
 from uuid import UUID
-from dripdrop.models.custom_field_definition import CustomFieldDefinition
-from dripdrop.models.paginated_custom_field_definition_list import PaginatedCustomFieldDefinitionList
-from dripdrop.models.patched_custom_field_definition import PatchedCustomFieldDefinition
+from dripdrop.models.paginated_public_custom_field_definition_list import PaginatedPublicCustomFieldDefinitionList
+from dripdrop.models.patched_public_custom_field_definition import PatchedPublicCustomFieldDefinition
+from dripdrop.models.public_custom_field_definition import PublicCustomFieldDefinition
 
 from dripdrop.api_client import ApiClient, RequestSerialized
 from dripdrop.api_response import ApiResponse
@@ -44,7 +44,7 @@ class CustomFieldsApi:
     @validate_call
     def create(
         self,
-        custom_field_definition: CustomFieldDefinition,
+        public_custom_field_definition: PublicCustomFieldDefinition,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -57,13 +57,13 @@ class CustomFieldsApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> CustomFieldDefinition:
+    ) -> PublicCustomFieldDefinition:
         """Create a custom field definition
 
         Create a new custom field definition for a supported model.
 
-        :param custom_field_definition: (required)
-        :type custom_field_definition: CustomFieldDefinition
+        :param public_custom_field_definition: (required)
+        :type public_custom_field_definition: PublicCustomFieldDefinition
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -87,7 +87,7 @@ class CustomFieldsApi:
         """ # noqa: E501
 
         _param = self._create_serialize(
-            custom_field_definition=custom_field_definition,
+            public_custom_field_definition=public_custom_field_definition,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -95,7 +95,7 @@ class CustomFieldsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '201': "CustomFieldDefinition",
+            '201': "PublicCustomFieldDefinition",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -111,7 +111,7 @@ class CustomFieldsApi:
     @validate_call
     def create_with_http_info(
         self,
-        custom_field_definition: CustomFieldDefinition,
+        public_custom_field_definition: PublicCustomFieldDefinition,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -124,13 +124,13 @@ class CustomFieldsApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[CustomFieldDefinition]:
+    ) -> ApiResponse[PublicCustomFieldDefinition]:
         """Create a custom field definition
 
         Create a new custom field definition for a supported model.
 
-        :param custom_field_definition: (required)
-        :type custom_field_definition: CustomFieldDefinition
+        :param public_custom_field_definition: (required)
+        :type public_custom_field_definition: PublicCustomFieldDefinition
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -154,7 +154,7 @@ class CustomFieldsApi:
         """ # noqa: E501
 
         _param = self._create_serialize(
-            custom_field_definition=custom_field_definition,
+            public_custom_field_definition=public_custom_field_definition,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -162,7 +162,7 @@ class CustomFieldsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '201': "CustomFieldDefinition",
+            '201': "PublicCustomFieldDefinition",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -178,7 +178,7 @@ class CustomFieldsApi:
     @validate_call
     def create_without_preload_content(
         self,
-        custom_field_definition: CustomFieldDefinition,
+        public_custom_field_definition: PublicCustomFieldDefinition,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -196,8 +196,8 @@ class CustomFieldsApi:
 
         Create a new custom field definition for a supported model.
 
-        :param custom_field_definition: (required)
-        :type custom_field_definition: CustomFieldDefinition
+        :param public_custom_field_definition: (required)
+        :type public_custom_field_definition: PublicCustomFieldDefinition
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -221,7 +221,7 @@ class CustomFieldsApi:
         """ # noqa: E501
 
         _param = self._create_serialize(
-            custom_field_definition=custom_field_definition,
+            public_custom_field_definition=public_custom_field_definition,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -229,7 +229,7 @@ class CustomFieldsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '201': "CustomFieldDefinition",
+            '201': "PublicCustomFieldDefinition",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -240,7 +240,7 @@ class CustomFieldsApi:
 
     def _create_serialize(
         self,
-        custom_field_definition,
+        public_custom_field_definition,
         _request_auth,
         _content_type,
         _headers,
@@ -266,8 +266,8 @@ class CustomFieldsApi:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if custom_field_definition is not None:
-            _body_params = custom_field_definition
+        if public_custom_field_definition is not None:
+            _body_params = public_custom_field_definition
 
 
         # set the HTTP header `Accept`
@@ -577,7 +577,6 @@ class CustomFieldsApi:
         ordering: Annotated[Optional[StrictStr], Field(description="Which field to use when ordering the results.")] = None,
         page: Annotated[Optional[StrictInt], Field(description="A page number within the paginated result set.")] = None,
         page_size: Annotated[Optional[StrictInt], Field(description="Number of results to return per page.")] = None,
-        search: Annotated[Optional[StrictStr], Field(description="A search term.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -590,7 +589,7 @@ class CustomFieldsApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> PaginatedCustomFieldDefinitionList:
+    ) -> PaginatedPublicCustomFieldDefinitionList:
         """List custom field definitions
 
         Retrieve custom field definitions for your account. Optionally filter by target_model query parameter.
@@ -601,8 +600,6 @@ class CustomFieldsApi:
         :type page: int
         :param page_size: Number of results to return per page.
         :type page_size: int
-        :param search: A search term.
-        :type search: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -629,7 +626,6 @@ class CustomFieldsApi:
             ordering=ordering,
             page=page,
             page_size=page_size,
-            search=search,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -637,7 +633,7 @@ class CustomFieldsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "PaginatedCustomFieldDefinitionList",
+            '200': "PaginatedPublicCustomFieldDefinitionList",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -656,7 +652,6 @@ class CustomFieldsApi:
         ordering: Annotated[Optional[StrictStr], Field(description="Which field to use when ordering the results.")] = None,
         page: Annotated[Optional[StrictInt], Field(description="A page number within the paginated result set.")] = None,
         page_size: Annotated[Optional[StrictInt], Field(description="Number of results to return per page.")] = None,
-        search: Annotated[Optional[StrictStr], Field(description="A search term.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -669,7 +664,7 @@ class CustomFieldsApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[PaginatedCustomFieldDefinitionList]:
+    ) -> ApiResponse[PaginatedPublicCustomFieldDefinitionList]:
         """List custom field definitions
 
         Retrieve custom field definitions for your account. Optionally filter by target_model query parameter.
@@ -680,8 +675,6 @@ class CustomFieldsApi:
         :type page: int
         :param page_size: Number of results to return per page.
         :type page_size: int
-        :param search: A search term.
-        :type search: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -708,7 +701,6 @@ class CustomFieldsApi:
             ordering=ordering,
             page=page,
             page_size=page_size,
-            search=search,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -716,7 +708,7 @@ class CustomFieldsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "PaginatedCustomFieldDefinitionList",
+            '200': "PaginatedPublicCustomFieldDefinitionList",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -735,7 +727,6 @@ class CustomFieldsApi:
         ordering: Annotated[Optional[StrictStr], Field(description="Which field to use when ordering the results.")] = None,
         page: Annotated[Optional[StrictInt], Field(description="A page number within the paginated result set.")] = None,
         page_size: Annotated[Optional[StrictInt], Field(description="Number of results to return per page.")] = None,
-        search: Annotated[Optional[StrictStr], Field(description="A search term.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -759,8 +750,6 @@ class CustomFieldsApi:
         :type page: int
         :param page_size: Number of results to return per page.
         :type page_size: int
-        :param search: A search term.
-        :type search: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -787,7 +776,6 @@ class CustomFieldsApi:
             ordering=ordering,
             page=page,
             page_size=page_size,
-            search=search,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -795,7 +783,7 @@ class CustomFieldsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "PaginatedCustomFieldDefinitionList",
+            '200': "PaginatedPublicCustomFieldDefinitionList",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -809,7 +797,6 @@ class CustomFieldsApi:
         ordering,
         page,
         page_size,
-        search,
         _request_auth,
         _content_type,
         _headers,
@@ -843,10 +830,6 @@ class CustomFieldsApi:
         if page_size is not None:
             
             _query_params.append(('page_size', page_size))
-            
-        if search is not None:
-            
-            _query_params.append(('search', search))
             
         # process the header parameters
         # process the form parameters
@@ -889,7 +872,7 @@ class CustomFieldsApi:
     def partial_update(
         self,
         uuid: UUID,
-        patched_custom_field_definition: Optional[PatchedCustomFieldDefinition] = None,
+        patched_public_custom_field_definition: Optional[PatchedPublicCustomFieldDefinition] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -902,15 +885,15 @@ class CustomFieldsApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> CustomFieldDefinition:
+    ) -> PublicCustomFieldDefinition:
         """Patch a custom field definition
 
         Update specific fields on an existing custom field definition.
 
         :param uuid: (required)
         :type uuid: UUID
-        :param patched_custom_field_definition:
-        :type patched_custom_field_definition: PatchedCustomFieldDefinition
+        :param patched_public_custom_field_definition:
+        :type patched_public_custom_field_definition: PatchedPublicCustomFieldDefinition
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -935,7 +918,7 @@ class CustomFieldsApi:
 
         _param = self._partial_update_serialize(
             uuid=uuid,
-            patched_custom_field_definition=patched_custom_field_definition,
+            patched_public_custom_field_definition=patched_public_custom_field_definition,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -943,7 +926,7 @@ class CustomFieldsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "CustomFieldDefinition",
+            '200': "PublicCustomFieldDefinition",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -960,7 +943,7 @@ class CustomFieldsApi:
     def partial_update_with_http_info(
         self,
         uuid: UUID,
-        patched_custom_field_definition: Optional[PatchedCustomFieldDefinition] = None,
+        patched_public_custom_field_definition: Optional[PatchedPublicCustomFieldDefinition] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -973,15 +956,15 @@ class CustomFieldsApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[CustomFieldDefinition]:
+    ) -> ApiResponse[PublicCustomFieldDefinition]:
         """Patch a custom field definition
 
         Update specific fields on an existing custom field definition.
 
         :param uuid: (required)
         :type uuid: UUID
-        :param patched_custom_field_definition:
-        :type patched_custom_field_definition: PatchedCustomFieldDefinition
+        :param patched_public_custom_field_definition:
+        :type patched_public_custom_field_definition: PatchedPublicCustomFieldDefinition
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1006,7 +989,7 @@ class CustomFieldsApi:
 
         _param = self._partial_update_serialize(
             uuid=uuid,
-            patched_custom_field_definition=patched_custom_field_definition,
+            patched_public_custom_field_definition=patched_public_custom_field_definition,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1014,7 +997,7 @@ class CustomFieldsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "CustomFieldDefinition",
+            '200': "PublicCustomFieldDefinition",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1031,7 +1014,7 @@ class CustomFieldsApi:
     def partial_update_without_preload_content(
         self,
         uuid: UUID,
-        patched_custom_field_definition: Optional[PatchedCustomFieldDefinition] = None,
+        patched_public_custom_field_definition: Optional[PatchedPublicCustomFieldDefinition] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1051,8 +1034,8 @@ class CustomFieldsApi:
 
         :param uuid: (required)
         :type uuid: UUID
-        :param patched_custom_field_definition:
-        :type patched_custom_field_definition: PatchedCustomFieldDefinition
+        :param patched_public_custom_field_definition:
+        :type patched_public_custom_field_definition: PatchedPublicCustomFieldDefinition
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1077,7 +1060,7 @@ class CustomFieldsApi:
 
         _param = self._partial_update_serialize(
             uuid=uuid,
-            patched_custom_field_definition=patched_custom_field_definition,
+            patched_public_custom_field_definition=patched_public_custom_field_definition,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1085,7 +1068,7 @@ class CustomFieldsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "CustomFieldDefinition",
+            '200': "PublicCustomFieldDefinition",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1097,7 +1080,7 @@ class CustomFieldsApi:
     def _partial_update_serialize(
         self,
         uuid,
-        patched_custom_field_definition,
+        patched_public_custom_field_definition,
         _request_auth,
         _content_type,
         _headers,
@@ -1125,8 +1108,8 @@ class CustomFieldsApi:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if patched_custom_field_definition is not None:
-            _body_params = patched_custom_field_definition
+        if patched_public_custom_field_definition is not None:
+            _body_params = patched_public_custom_field_definition
 
 
         # set the HTTP header `Accept`
@@ -1192,7 +1175,7 @@ class CustomFieldsApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> CustomFieldDefinition:
+    ) -> PublicCustomFieldDefinition:
         """Get a custom field definition
 
         Retrieve a single custom field definition by UUID.
@@ -1230,7 +1213,7 @@ class CustomFieldsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "CustomFieldDefinition",
+            '200': "PublicCustomFieldDefinition",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1259,7 +1242,7 @@ class CustomFieldsApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[CustomFieldDefinition]:
+    ) -> ApiResponse[PublicCustomFieldDefinition]:
         """Get a custom field definition
 
         Retrieve a single custom field definition by UUID.
@@ -1297,7 +1280,7 @@ class CustomFieldsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "CustomFieldDefinition",
+            '200': "PublicCustomFieldDefinition",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1364,7 +1347,7 @@ class CustomFieldsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "CustomFieldDefinition",
+            '200': "PublicCustomFieldDefinition",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1441,7 +1424,7 @@ class CustomFieldsApi:
     def update(
         self,
         uuid: UUID,
-        custom_field_definition: CustomFieldDefinition,
+        public_custom_field_definition: PublicCustomFieldDefinition,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1454,15 +1437,15 @@ class CustomFieldsApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> CustomFieldDefinition:
+    ) -> PublicCustomFieldDefinition:
         """Update a custom field definition
 
         Replace all fields on an existing custom field definition.
 
         :param uuid: (required)
         :type uuid: UUID
-        :param custom_field_definition: (required)
-        :type custom_field_definition: CustomFieldDefinition
+        :param public_custom_field_definition: (required)
+        :type public_custom_field_definition: PublicCustomFieldDefinition
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1487,7 +1470,7 @@ class CustomFieldsApi:
 
         _param = self._update_serialize(
             uuid=uuid,
-            custom_field_definition=custom_field_definition,
+            public_custom_field_definition=public_custom_field_definition,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1495,7 +1478,7 @@ class CustomFieldsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "CustomFieldDefinition",
+            '200': "PublicCustomFieldDefinition",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1512,7 +1495,7 @@ class CustomFieldsApi:
     def update_with_http_info(
         self,
         uuid: UUID,
-        custom_field_definition: CustomFieldDefinition,
+        public_custom_field_definition: PublicCustomFieldDefinition,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1525,15 +1508,15 @@ class CustomFieldsApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[CustomFieldDefinition]:
+    ) -> ApiResponse[PublicCustomFieldDefinition]:
         """Update a custom field definition
 
         Replace all fields on an existing custom field definition.
 
         :param uuid: (required)
         :type uuid: UUID
-        :param custom_field_definition: (required)
-        :type custom_field_definition: CustomFieldDefinition
+        :param public_custom_field_definition: (required)
+        :type public_custom_field_definition: PublicCustomFieldDefinition
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1558,7 +1541,7 @@ class CustomFieldsApi:
 
         _param = self._update_serialize(
             uuid=uuid,
-            custom_field_definition=custom_field_definition,
+            public_custom_field_definition=public_custom_field_definition,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1566,7 +1549,7 @@ class CustomFieldsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "CustomFieldDefinition",
+            '200': "PublicCustomFieldDefinition",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1583,7 +1566,7 @@ class CustomFieldsApi:
     def update_without_preload_content(
         self,
         uuid: UUID,
-        custom_field_definition: CustomFieldDefinition,
+        public_custom_field_definition: PublicCustomFieldDefinition,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1603,8 +1586,8 @@ class CustomFieldsApi:
 
         :param uuid: (required)
         :type uuid: UUID
-        :param custom_field_definition: (required)
-        :type custom_field_definition: CustomFieldDefinition
+        :param public_custom_field_definition: (required)
+        :type public_custom_field_definition: PublicCustomFieldDefinition
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1629,7 +1612,7 @@ class CustomFieldsApi:
 
         _param = self._update_serialize(
             uuid=uuid,
-            custom_field_definition=custom_field_definition,
+            public_custom_field_definition=public_custom_field_definition,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1637,7 +1620,7 @@ class CustomFieldsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "CustomFieldDefinition",
+            '200': "PublicCustomFieldDefinition",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1649,7 +1632,7 @@ class CustomFieldsApi:
     def _update_serialize(
         self,
         uuid,
-        custom_field_definition,
+        public_custom_field_definition,
         _request_auth,
         _content_type,
         _headers,
@@ -1677,8 +1660,8 @@ class CustomFieldsApi:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if custom_field_definition is not None:
-            _body_params = custom_field_definition
+        if public_custom_field_definition is not None:
+            _body_params = public_custom_field_definition
 
 
         # set the HTTP header `Accept`

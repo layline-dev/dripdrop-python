@@ -19,7 +19,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict
 from typing import Any, ClassVar, Dict, List, Optional
-from dripdrop.models.contact import Contact
+from dripdrop.models.public_contact import PublicContact
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -27,7 +27,7 @@ class PublicContactBulkCreateResponse(BaseModel):
     """
     PublicContactBulkCreateResponse
     """ # noqa: E501
-    created: List[Contact]
+    created: List[PublicContact]
     skipped: Optional[List[Dict[str, Any]]] = None
     __properties: ClassVar[List[str]] = ["created", "skipped"]
 
@@ -89,7 +89,7 @@ class PublicContactBulkCreateResponse(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "created": [Contact.from_dict(_item) for _item in obj["created"]] if obj.get("created") is not None else None,
+            "created": [PublicContact.from_dict(_item) for _item in obj["created"]] if obj.get("created") is not None else None,
             "skipped": obj.get("skipped")
         })
         return _obj

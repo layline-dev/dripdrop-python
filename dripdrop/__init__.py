@@ -14,7 +14,7 @@
 """  # noqa: E501
 
 
-__version__ = "0.1.1"
+__version__ = "0.1.2"
 
 # Define package exports
 __all__ = [
@@ -23,6 +23,7 @@ __all__ = [
     "EnrollmentsApi",
     "FlowsApi",
     "SchemaApi",
+    "WebhooksApi",
     "ApiResponse",
     "ApiClient",
     "Configuration",
@@ -32,11 +33,11 @@ __all__ = [
     "ApiKeyError",
     "ApiAttributeError",
     "ApiException",
-    "Contact",
     "ContactAlreadyExists",
+    "ContactOptOutRequest",
+    "ContactOptOutResult",
     "CreateContactAndEnroll",
     "CreateContactAndEnrollSuccess",
-    "CustomFieldDefinition",
     "DuplicateCluster",
     "DuplicateClusterContact",
     "EmailAddress",
@@ -46,23 +47,32 @@ __all__ = [
     "ImportResolution",
     "OnDuplicateEnum",
     "OnMatchEnum",
+    "OptOutChannelEnum",
     "OutcomeEnum",
-    "PaginatedContactList",
-    "PaginatedCustomFieldDefinitionList",
     "PaginatedDuplicateClusterList",
+    "PaginatedPublicContactList",
+    "PaginatedPublicCustomFieldDefinitionList",
     "PaginatedPublicFlowEnrollmentList",
     "PaginatedPublicFlowList",
-    "PatchedContact",
-    "PatchedCustomFieldDefinition",
+    "PaginatedPublicWebhookSubscriptionList",
+    "PatchedPublicContact",
+    "PatchedPublicCustomFieldDefinition",
     "PatchedPublicFlowEnrollment",
     "PhoneNumber",
+    "PublicContact",
     "PublicContactBulkCreateConflict",
     "PublicContactBulkCreateRequest",
     "PublicContactBulkCreateResponse",
     "PublicContactDuplicatePreviewRequest",
     "PublicContactDuplicatePreviewResponse",
+    "PublicContactOptOutResponse",
+    "PublicCustomFieldDefinition",
+    "PublicEventType",
     "PublicFlow",
     "PublicFlowEnrollment",
+    "PublicWebhookSubscription",
+    "PublicWebhookSubscriptionCreate",
+    "WhatsappEnum",
 ]
 
 # import apis into sdk package
@@ -71,6 +81,7 @@ from dripdrop.api.custom_fields_api import CustomFieldsApi as CustomFieldsApi
 from dripdrop.api.enrollments_api import EnrollmentsApi as EnrollmentsApi
 from dripdrop.api.flows_api import FlowsApi as FlowsApi
 from dripdrop.api.schema_api import SchemaApi as SchemaApi
+from dripdrop.api.webhooks_api import WebhooksApi as WebhooksApi
 
 # import ApiClient
 from dripdrop.api_response import ApiResponse as ApiResponse
@@ -84,11 +95,11 @@ from dripdrop.exceptions import ApiAttributeError as ApiAttributeError
 from dripdrop.exceptions import ApiException as ApiException
 
 # import models into sdk package
-from dripdrop.models.contact import Contact as Contact
 from dripdrop.models.contact_already_exists import ContactAlreadyExists as ContactAlreadyExists
+from dripdrop.models.contact_opt_out_request import ContactOptOutRequest as ContactOptOutRequest
+from dripdrop.models.contact_opt_out_result import ContactOptOutResult as ContactOptOutResult
 from dripdrop.models.create_contact_and_enroll import CreateContactAndEnroll as CreateContactAndEnroll
 from dripdrop.models.create_contact_and_enroll_success import CreateContactAndEnrollSuccess as CreateContactAndEnrollSuccess
-from dripdrop.models.custom_field_definition import CustomFieldDefinition as CustomFieldDefinition
 from dripdrop.models.duplicate_cluster import DuplicateCluster as DuplicateCluster
 from dripdrop.models.duplicate_cluster_contact import DuplicateClusterContact as DuplicateClusterContact
 from dripdrop.models.email_address import EmailAddress as EmailAddress
@@ -98,21 +109,30 @@ from dripdrop.models.flow_status_enum import FlowStatusEnum as FlowStatusEnum
 from dripdrop.models.import_resolution import ImportResolution as ImportResolution
 from dripdrop.models.on_duplicate_enum import OnDuplicateEnum as OnDuplicateEnum
 from dripdrop.models.on_match_enum import OnMatchEnum as OnMatchEnum
+from dripdrop.models.opt_out_channel_enum import OptOutChannelEnum as OptOutChannelEnum
 from dripdrop.models.outcome_enum import OutcomeEnum as OutcomeEnum
-from dripdrop.models.paginated_contact_list import PaginatedContactList as PaginatedContactList
-from dripdrop.models.paginated_custom_field_definition_list import PaginatedCustomFieldDefinitionList as PaginatedCustomFieldDefinitionList
 from dripdrop.models.paginated_duplicate_cluster_list import PaginatedDuplicateClusterList as PaginatedDuplicateClusterList
+from dripdrop.models.paginated_public_contact_list import PaginatedPublicContactList as PaginatedPublicContactList
+from dripdrop.models.paginated_public_custom_field_definition_list import PaginatedPublicCustomFieldDefinitionList as PaginatedPublicCustomFieldDefinitionList
 from dripdrop.models.paginated_public_flow_enrollment_list import PaginatedPublicFlowEnrollmentList as PaginatedPublicFlowEnrollmentList
 from dripdrop.models.paginated_public_flow_list import PaginatedPublicFlowList as PaginatedPublicFlowList
-from dripdrop.models.patched_contact import PatchedContact as PatchedContact
-from dripdrop.models.patched_custom_field_definition import PatchedCustomFieldDefinition as PatchedCustomFieldDefinition
+from dripdrop.models.paginated_public_webhook_subscription_list import PaginatedPublicWebhookSubscriptionList as PaginatedPublicWebhookSubscriptionList
+from dripdrop.models.patched_public_contact import PatchedPublicContact as PatchedPublicContact
+from dripdrop.models.patched_public_custom_field_definition import PatchedPublicCustomFieldDefinition as PatchedPublicCustomFieldDefinition
 from dripdrop.models.patched_public_flow_enrollment import PatchedPublicFlowEnrollment as PatchedPublicFlowEnrollment
 from dripdrop.models.phone_number import PhoneNumber as PhoneNumber
+from dripdrop.models.public_contact import PublicContact as PublicContact
 from dripdrop.models.public_contact_bulk_create_conflict import PublicContactBulkCreateConflict as PublicContactBulkCreateConflict
 from dripdrop.models.public_contact_bulk_create_request import PublicContactBulkCreateRequest as PublicContactBulkCreateRequest
 from dripdrop.models.public_contact_bulk_create_response import PublicContactBulkCreateResponse as PublicContactBulkCreateResponse
 from dripdrop.models.public_contact_duplicate_preview_request import PublicContactDuplicatePreviewRequest as PublicContactDuplicatePreviewRequest
 from dripdrop.models.public_contact_duplicate_preview_response import PublicContactDuplicatePreviewResponse as PublicContactDuplicatePreviewResponse
+from dripdrop.models.public_contact_opt_out_response import PublicContactOptOutResponse as PublicContactOptOutResponse
+from dripdrop.models.public_custom_field_definition import PublicCustomFieldDefinition as PublicCustomFieldDefinition
+from dripdrop.models.public_event_type import PublicEventType as PublicEventType
 from dripdrop.models.public_flow import PublicFlow as PublicFlow
 from dripdrop.models.public_flow_enrollment import PublicFlowEnrollment as PublicFlowEnrollment
+from dripdrop.models.public_webhook_subscription import PublicWebhookSubscription as PublicWebhookSubscription
+from dripdrop.models.public_webhook_subscription_create import PublicWebhookSubscriptionCreate as PublicWebhookSubscriptionCreate
+from dripdrop.models.whatsapp_enum import WhatsappEnum as WhatsappEnum
 

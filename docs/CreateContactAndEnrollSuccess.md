@@ -5,9 +5,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**message** | **str** |  | 
-**contact** | [**Contact**](Contact.md) |  | 
-**enrollment** | [**PublicFlowEnrollment**](PublicFlowEnrollment.md) |  | 
+**message** | **str** |  |
+**contact** | [**PublicContact**](PublicContact.md) |  |
+**enrollment** | [**PublicFlowEnrollment**](PublicFlowEnrollment.md) |  |
 
 ## Example
 
@@ -27,5 +27,4 @@ create_contact_and_enroll_success_dict = create_contact_and_enroll_success_insta
 create_contact_and_enroll_success_from_dict = CreateContactAndEnrollSuccess.from_dict(create_contact_and_enroll_success_dict)
 ```
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
-
 

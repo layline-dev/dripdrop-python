@@ -5,8 +5,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**error** | **str** |  | 
-**contact** | [**Contact**](Contact.md) |  | 
+**error** | **str** |  |
+**contact** | [**PublicContact**](PublicContact.md) |  |
 
 ## Example
 
@@ -26,5 +26,4 @@ contact_already_exists_dict = contact_already_exists_instance.to_dict()
 contact_already_exists_from_dict = ContactAlreadyExists.from_dict(contact_already_exists_dict)
 ```
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
-
 
