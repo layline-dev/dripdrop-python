@@ -13,7 +13,7 @@ Method | HTTP request | Description
 
 
 # **create**
-> CustomFieldDefinition create(custom_field_definition)
+> PublicCustomFieldDefinition create(public_custom_field_definition)
 
 Create a custom field definition
 
@@ -25,7 +25,7 @@ Create a new custom field definition for a supported model.
 
 ```python
 import dripdrop
-from dripdrop.models.custom_field_definition import CustomFieldDefinition
+from dripdrop.models.public_custom_field_definition import PublicCustomFieldDefinition
 from dripdrop.rest import ApiException
 from pprint import pprint
 
@@ -50,11 +50,11 @@ configuration.api_key['ApiKeyAuth'] = os.environ["API_KEY"]
 with dripdrop.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = dripdrop.CustomFieldsApi(api_client)
-    custom_field_definition = dripdrop.CustomFieldDefinition() # CustomFieldDefinition | 
+    public_custom_field_definition = dripdrop.PublicCustomFieldDefinition() # PublicCustomFieldDefinition |
 
     try:
         # Create a custom field definition
-        api_response = api_instance.create(custom_field_definition)
+        api_response = api_instance.create(public_custom_field_definition)
         print("The response of CustomFieldsApi->create:\n")
         pprint(api_response)
     except Exception as e:
@@ -68,11 +68,11 @@ with dripdrop.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **custom_field_definition** | [**CustomFieldDefinition**](CustomFieldDefinition.md)|  | 
+ **public_custom_field_definition** | [**PublicCustomFieldDefinition**](PublicCustomFieldDefinition.md)|  |
 
 ### Return type
 
-[**CustomFieldDefinition**](CustomFieldDefinition.md)
+[**PublicCustomFieldDefinition**](PublicCustomFieldDefinition.md)
 
 ### Authorization
 
@@ -128,7 +128,7 @@ configuration.api_key['ApiKeyAuth'] = os.environ["API_KEY"]
 with dripdrop.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = dripdrop.CustomFieldsApi(api_client)
-    uuid = UUID('38400000-8cf0-11bd-b23e-10b96e4ef00d') # UUID | 
+    uuid = UUID('38400000-8cf0-11bd-b23e-10b96e4ef00d') # UUID |
 
     try:
         # Delete a custom field definition
@@ -144,7 +144,7 @@ with dripdrop.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **uuid** | **UUID**|  | 
+ **uuid** | **UUID**|  |
 
 ### Return type
 
@@ -168,7 +168,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **list**
-> PaginatedCustomFieldDefinitionList list(ordering=ordering, page=page, page_size=page_size, search=search)
+> PaginatedPublicCustomFieldDefinitionList list(ordering=ordering, page=page, page_size=page_size)
 
 List custom field definitions
 
@@ -180,7 +180,7 @@ Retrieve custom field definitions for your account. Optionally filter by target_
 
 ```python
 import dripdrop
-from dripdrop.models.paginated_custom_field_definition_list import PaginatedCustomFieldDefinitionList
+from dripdrop.models.paginated_public_custom_field_definition_list import PaginatedPublicCustomFieldDefinitionList
 from dripdrop.rest import ApiException
 from pprint import pprint
 
@@ -208,11 +208,10 @@ with dripdrop.ApiClient(configuration) as api_client:
     ordering = 'ordering_example' # str | Which field to use when ordering the results. (optional)
     page = 56 # int | A page number within the paginated result set. (optional)
     page_size = 56 # int | Number of results to return per page. (optional)
-    search = 'search_example' # str | A search term. (optional)
 
     try:
         # List custom field definitions
-        api_response = api_instance.list(ordering=ordering, page=page, page_size=page_size, search=search)
+        api_response = api_instance.list(ordering=ordering, page=page, page_size=page_size)
         print("The response of CustomFieldsApi->list:\n")
         pprint(api_response)
     except Exception as e:
@@ -226,14 +225,13 @@ with dripdrop.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **ordering** | **str**| Which field to use when ordering the results. | [optional] 
- **page** | **int**| A page number within the paginated result set. | [optional] 
- **page_size** | **int**| Number of results to return per page. | [optional] 
- **search** | **str**| A search term. | [optional] 
+ **ordering** | **str**| Which field to use when ordering the results. | [optional]
+ **page** | **int**| A page number within the paginated result set. | [optional]
+ **page_size** | **int**| Number of results to return per page. | [optional]
 
 ### Return type
 
-[**PaginatedCustomFieldDefinitionList**](PaginatedCustomFieldDefinitionList.md)
+[**PaginatedPublicCustomFieldDefinitionList**](PaginatedPublicCustomFieldDefinitionList.md)
 
 ### Authorization
 
@@ -253,7 +251,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **partial_update**
-> CustomFieldDefinition partial_update(uuid, patched_custom_field_definition=patched_custom_field_definition)
+> PublicCustomFieldDefinition partial_update(uuid, patched_public_custom_field_definition=patched_public_custom_field_definition)
 
 Patch a custom field definition
 
@@ -265,8 +263,8 @@ Update specific fields on an existing custom field definition.
 
 ```python
 import dripdrop
-from dripdrop.models.custom_field_definition import CustomFieldDefinition
-from dripdrop.models.patched_custom_field_definition import PatchedCustomFieldDefinition
+from dripdrop.models.patched_public_custom_field_definition import PatchedPublicCustomFieldDefinition
+from dripdrop.models.public_custom_field_definition import PublicCustomFieldDefinition
 from dripdrop.rest import ApiException
 from pprint import pprint
 
@@ -291,12 +289,12 @@ configuration.api_key['ApiKeyAuth'] = os.environ["API_KEY"]
 with dripdrop.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = dripdrop.CustomFieldsApi(api_client)
-    uuid = UUID('38400000-8cf0-11bd-b23e-10b96e4ef00d') # UUID | 
-    patched_custom_field_definition = dripdrop.PatchedCustomFieldDefinition() # PatchedCustomFieldDefinition |  (optional)
+    uuid = UUID('38400000-8cf0-11bd-b23e-10b96e4ef00d') # UUID |
+    patched_public_custom_field_definition = dripdrop.PatchedPublicCustomFieldDefinition() # PatchedPublicCustomFieldDefinition |  (optional)
 
     try:
         # Patch a custom field definition
-        api_response = api_instance.partial_update(uuid, patched_custom_field_definition=patched_custom_field_definition)
+        api_response = api_instance.partial_update(uuid, patched_public_custom_field_definition=patched_public_custom_field_definition)
         print("The response of CustomFieldsApi->partial_update:\n")
         pprint(api_response)
     except Exception as e:
@@ -310,12 +308,12 @@ with dripdrop.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **uuid** | **UUID**|  | 
- **patched_custom_field_definition** | [**PatchedCustomFieldDefinition**](PatchedCustomFieldDefinition.md)|  | [optional] 
+ **uuid** | **UUID**|  |
+ **patched_public_custom_field_definition** | [**PatchedPublicCustomFieldDefinition**](PatchedPublicCustomFieldDefinition.md)|  | [optional]
 
 ### Return type
 
-[**CustomFieldDefinition**](CustomFieldDefinition.md)
+[**PublicCustomFieldDefinition**](PublicCustomFieldDefinition.md)
 
 ### Authorization
 
@@ -335,7 +333,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **retrieve**
-> CustomFieldDefinition retrieve(uuid)
+> PublicCustomFieldDefinition retrieve(uuid)
 
 Get a custom field definition
 
@@ -347,7 +345,7 @@ Retrieve a single custom field definition by UUID.
 
 ```python
 import dripdrop
-from dripdrop.models.custom_field_definition import CustomFieldDefinition
+from dripdrop.models.public_custom_field_definition import PublicCustomFieldDefinition
 from dripdrop.rest import ApiException
 from pprint import pprint
 
@@ -372,7 +370,7 @@ configuration.api_key['ApiKeyAuth'] = os.environ["API_KEY"]
 with dripdrop.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = dripdrop.CustomFieldsApi(api_client)
-    uuid = UUID('38400000-8cf0-11bd-b23e-10b96e4ef00d') # UUID | 
+    uuid = UUID('38400000-8cf0-11bd-b23e-10b96e4ef00d') # UUID |
 
     try:
         # Get a custom field definition
@@ -390,11 +388,11 @@ with dripdrop.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **uuid** | **UUID**|  | 
+ **uuid** | **UUID**|  |
 
 ### Return type
 
-[**CustomFieldDefinition**](CustomFieldDefinition.md)
+[**PublicCustomFieldDefinition**](PublicCustomFieldDefinition.md)
 
 ### Authorization
 
@@ -414,7 +412,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **update**
-> CustomFieldDefinition update(uuid, custom_field_definition)
+> PublicCustomFieldDefinition update(uuid, public_custom_field_definition)
 
 Update a custom field definition
 
@@ -426,7 +424,7 @@ Replace all fields on an existing custom field definition.
 
 ```python
 import dripdrop
-from dripdrop.models.custom_field_definition import CustomFieldDefinition
+from dripdrop.models.public_custom_field_definition import PublicCustomFieldDefinition
 from dripdrop.rest import ApiException
 from pprint import pprint
 
@@ -451,12 +449,12 @@ configuration.api_key['ApiKeyAuth'] = os.environ["API_KEY"]
 with dripdrop.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = dripdrop.CustomFieldsApi(api_client)
-    uuid = UUID('38400000-8cf0-11bd-b23e-10b96e4ef00d') # UUID | 
-    custom_field_definition = dripdrop.CustomFieldDefinition() # CustomFieldDefinition | 
+    uuid = UUID('38400000-8cf0-11bd-b23e-10b96e4ef00d') # UUID |
+    public_custom_field_definition = dripdrop.PublicCustomFieldDefinition() # PublicCustomFieldDefinition |
 
     try:
         # Update a custom field definition
-        api_response = api_instance.update(uuid, custom_field_definition)
+        api_response = api_instance.update(uuid, public_custom_field_definition)
         print("The response of CustomFieldsApi->update:\n")
         pprint(api_response)
     except Exception as e:
@@ -470,12 +468,12 @@ with dripdrop.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **uuid** | **UUID**|  | 
- **custom_field_definition** | [**CustomFieldDefinition**](CustomFieldDefinition.md)|  | 
+ **uuid** | **UUID**|  |
+ **public_custom_field_definition** | [**PublicCustomFieldDefinition**](PublicCustomFieldDefinition.md)|  |
 
 ### Return type
 
-[**CustomFieldDefinition**](CustomFieldDefinition.md)
+[**PublicCustomFieldDefinition**](PublicCustomFieldDefinition.md)
 
 ### Authorization
 

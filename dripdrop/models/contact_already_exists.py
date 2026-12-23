@@ -19,7 +19,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, StrictStr
 from typing import Any, ClassVar, Dict, List
-from dripdrop.models.contact import Contact
+from dripdrop.models.public_contact import PublicContact
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -28,7 +28,7 @@ class ContactAlreadyExists(BaseModel):
     ContactAlreadyExists
     """ # noqa: E501
     error: StrictStr
-    contact: Contact
+    contact: PublicContact
     __properties: ClassVar[List[str]] = ["error", "contact"]
 
     model_config = ConfigDict(
@@ -86,7 +86,7 @@ class ContactAlreadyExists(BaseModel):
 
         _obj = cls.model_validate({
             "error": obj.get("error"),
-            "contact": Contact.from_dict(obj["contact"]) if obj.get("contact") is not None else None
+            "contact": PublicContact.from_dict(obj["contact"]) if obj.get("contact") is not None else None
         })
         return _obj
 

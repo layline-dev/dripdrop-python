@@ -19,7 +19,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict
 from typing import Any, ClassVar, Dict, List
-from dripdrop.models.contact import Contact
+from dripdrop.models.public_contact import PublicContact
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -27,7 +27,7 @@ class PublicContactDuplicatePreviewRequest(BaseModel):
     """
     PublicContactDuplicatePreviewRequest
     """ # noqa: E501
-    contacts: List[Contact]
+    contacts: List[PublicContact]
     __properties: ClassVar[List[str]] = ["contacts"]
 
     model_config = ConfigDict(
@@ -88,7 +88,7 @@ class PublicContactDuplicatePreviewRequest(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "contacts": [Contact.from_dict(_item) for _item in obj["contacts"]] if obj.get("contacts") is not None else None
+            "contacts": [PublicContact.from_dict(_item) for _item in obj["contacts"]] if obj.get("contacts") is not None else None
         })
         return _obj
 

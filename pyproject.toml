@@ -1,13 +1,13 @@
 [project]
 name = "dripdrop"
-version = "0.1.1"
+version = "0.1.2"
 description = "Drip Drop API"
 authors = [
   {name = "OpenAPI Generator Community",email = "team@openapitools.org"},
 ]
 readme = "README.md"
 keywords = ["OpenAPI", "OpenAPI-Generator", "Drip Drop API"]
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 
 dependencies = [
   "urllib3 (>=2.1.0,<3.0.0)",

@@ -29,7 +29,8 @@ class PhoneNumber(BaseModel):
     """ # noqa: E501
     number: Annotated[str, Field(strict=True, max_length=128)]
     sms_opted_out: StrictBool
-    __properties: ClassVar[List[str]] = ["number", "sms_opted_out"]
+    whatsapp_opted_out: StrictBool
+    __properties: ClassVar[List[str]] = ["number", "sms_opted_out", "whatsapp_opted_out"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -62,9 +63,11 @@ class PhoneNumber(BaseModel):
           were set at model initialization. Other fields with value `None`
           are ignored.
         * OpenAPI `readOnly` fields are excluded.
+        * OpenAPI `readOnly` fields are excluded.
         """
         excluded_fields: Set[str] = set([
             "sms_opted_out",
+            "whatsapp_opted_out",
         ])
 
         _dict = self.model_dump(
@@ -85,7 +88,8 @@ class PhoneNumber(BaseModel):
 
         _obj = cls.model_validate({
             "number": obj.get("number"),
-            "sms_opted_out": obj.get("sms_opted_out")
+            "sms_opted_out": obj.get("sms_opted_out"),
+            "whatsapp_opted_out": obj.get("whatsapp_opted_out")
         })
         return _obj
 

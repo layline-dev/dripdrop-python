@@ -10,6 +10,7 @@ Method | HTTP request | Description
 [**duplicates_create**](ContactsApi.md#duplicates_create) | **POST** /v1/contacts/duplicates/ | Preview duplicates for incoming contacts
 [**duplicates_list**](ContactsApi.md#duplicates_list) | **GET** /v1/contacts/duplicates/ | List duplicate contact clusters
 [**list**](ContactsApi.md#list) | **GET** /v1/contacts/ | List contacts
+[**opt_out_create**](ContactsApi.md#opt_out_create) | **POST** /v1/contacts/{uuid}/opt-out/ | Opt out a contact
 [**partial_update**](ContactsApi.md#partial_update) | **PATCH** /v1/contacts/{uuid}/ | Patch a contact
 [**retrieve**](ContactsApi.md#retrieve) | **GET** /v1/contacts/{uuid}/ | Get a contact
 [**update**](ContactsApi.md#update) | **PUT** /v1/contacts/{uuid}/ | Update a contact
@@ -60,7 +61,7 @@ configuration.api_key['ApiKeyAuth'] = os.environ["API_KEY"]
 with dripdrop.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = dripdrop.ContactsApi(api_client)
-    public_contact_bulk_create_request = dripdrop.PublicContactBulkCreateRequest() # PublicContactBulkCreateRequest | 
+    public_contact_bulk_create_request = dripdrop.PublicContactBulkCreateRequest() # PublicContactBulkCreateRequest |
 
     try:
         # Bulk create contacts
@@ -78,7 +79,7 @@ with dripdrop.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **public_contact_bulk_create_request** | [**PublicContactBulkCreateRequest**](PublicContactBulkCreateRequest.md)|  | 
+ **public_contact_bulk_create_request** | [**PublicContactBulkCreateRequest**](PublicContactBulkCreateRequest.md)|  |
 
 ### Return type
 
@@ -103,7 +104,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **create**
-> Contact create(contact)
+> PublicContact create(public_contact)
 
 Create a contact
 
@@ -115,7 +116,7 @@ Create a new contact with optional email and phone number.
 
 ```python
 import dripdrop
-from dripdrop.models.contact import Contact
+from dripdrop.models.public_contact import PublicContact
 from dripdrop.rest import ApiException
 from pprint import pprint
 
@@ -140,11 +141,11 @@ configuration.api_key['ApiKeyAuth'] = os.environ["API_KEY"]
 with dripdrop.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = dripdrop.ContactsApi(api_client)
-    contact = dripdrop.Contact() # Contact | 
+    public_contact = dripdrop.PublicContact() # PublicContact |
 
     try:
         # Create a contact
-        api_response = api_instance.create(contact)
+        api_response = api_instance.create(public_contact)
         print("The response of ContactsApi->create:\n")
         pprint(api_response)
     except Exception as e:
@@ -158,11 +159,11 @@ with dripdrop.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **contact** | [**Contact**](Contact.md)|  | 
+ **public_contact** | [**PublicContact**](PublicContact.md)|  |
 
 ### Return type
 
-[**Contact**](Contact.md)
+[**PublicContact**](PublicContact.md)
 
 ### Authorization
 
@@ -218,7 +219,7 @@ configuration.api_key['ApiKeyAuth'] = os.environ["API_KEY"]
 with dripdrop.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = dripdrop.ContactsApi(api_client)
-    uuid = UUID('38400000-8cf0-11bd-b23e-10b96e4ef00d') # UUID | 
+    uuid = UUID('38400000-8cf0-11bd-b23e-10b96e4ef00d') # UUID |
 
     try:
         # Delete a contact
@@ -234,7 +235,7 @@ with dripdrop.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **uuid** | **UUID**|  | 
+ **uuid** | **UUID**|  |
 
 ### Return type
 
@@ -296,7 +297,7 @@ configuration.api_key['ApiKeyAuth'] = os.environ["API_KEY"]
 with dripdrop.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = dripdrop.ContactsApi(api_client)
-    public_contact_duplicate_preview_request = dripdrop.PublicContactDuplicatePreviewRequest() # PublicContactDuplicatePreviewRequest | 
+    public_contact_duplicate_preview_request = dripdrop.PublicContactDuplicatePreviewRequest() # PublicContactDuplicatePreviewRequest |
 
     try:
         # Preview duplicates for incoming contacts
@@ -314,7 +315,7 @@ with dripdrop.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **public_contact_duplicate_preview_request** | [**PublicContactDuplicatePreviewRequest**](PublicContactDuplicatePreviewRequest.md)|  | 
+ **public_contact_duplicate_preview_request** | [**PublicContactDuplicatePreviewRequest**](PublicContactDuplicatePreviewRequest.md)|  |
 
 ### Return type
 
@@ -396,10 +397,10 @@ with dripdrop.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **ordering** | **str**| Which field to use when ordering the results. | [optional] 
- **page** | **int**| A page number within the paginated result set. | [optional] 
- **page_size** | **int**| Number of results to return per page. | [optional] 
- **search** | **str**| A search term. | [optional] 
+ **ordering** | **str**| Which field to use when ordering the results. | [optional]
+ **page** | **int**| A page number within the paginated result set. | [optional]
+ **page_size** | **int**| Number of results to return per page. | [optional]
+ **search** | **str**| A search term. | [optional]
 
 ### Return type
 
@@ -423,7 +424,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **list**
-> PaginatedContactList list(ordering=ordering, page=page, page_size=page_size, search=search)
+> PaginatedPublicContactList list(ordering=ordering, page=page, page_size=page_size, search=search)
 
 List contacts
 
@@ -435,7 +436,7 @@ Retrieve a paginated list of contacts for your account.
 
 ```python
 import dripdrop
-from dripdrop.models.paginated_contact_list import PaginatedContactList
+from dripdrop.models.paginated_public_contact_list import PaginatedPublicContactList
 from dripdrop.rest import ApiException
 from pprint import pprint
 
@@ -481,14 +482,14 @@ with dripdrop.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **ordering** | **str**| Which field to use when ordering the results. | [optional] 
- **page** | **int**| A page number within the paginated result set. | [optional] 
- **page_size** | **int**| Number of results to return per page. | [optional] 
- **search** | **str**| A search term. | [optional] 
+ **ordering** | **str**| Which field to use when ordering the results. | [optional]
+ **page** | **int**| A page number within the paginated result set. | [optional]
+ **page_size** | **int**| Number of results to return per page. | [optional]
+ **search** | **str**| A search term. | [optional]
 
 ### Return type
 
-[**PaginatedContactList**](PaginatedContactList.md)
+[**PaginatedPublicContactList**](PaginatedPublicContactList.md)
 
 ### Authorization
 
@@ -507,12 +508,16 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
-# **partial_update**
-> Contact partial_update(uuid, patched_contact=patched_contact)
+# **opt_out_create**
+> PublicContactOptOutResponse opt_out_create(uuid, contact_opt_out_request)
 
-Patch a contact
+Opt out a contact
 
-Update specific fields on an existing contact.
+Manually opt a contact out of email and/or SMS.
+
+Records an account-wide suppression on the contact's primary email address and/or phone number. The suppression is **address-scoped**: every contact sharing the address is affected, and their active flow enrollments are unsubscribed (per your account's opt-out enrollment handling setting).
+
+This is **one-way**: there is no API to revoke an opt-out. It is also idempotent — repeating the request reports `already_opted_out`. A contact with no saved address for a requested channel reports `no_address`.
 
 ### Example
 
@@ -520,8 +525,8 @@ Update specific fields on an existing contact.
 
 ```python
 import dripdrop
-from dripdrop.models.contact import Contact
-from dripdrop.models.patched_contact import PatchedContact
+from dripdrop.models.contact_opt_out_request import ContactOptOutRequest
+from dripdrop.models.public_contact_opt_out_response import PublicContactOptOutResponse
 from dripdrop.rest import ApiException
 from pprint import pprint
 
@@ -546,12 +551,94 @@ configuration.api_key['ApiKeyAuth'] = os.environ["API_KEY"]
 with dripdrop.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = dripdrop.ContactsApi(api_client)
-    uuid = UUID('38400000-8cf0-11bd-b23e-10b96e4ef00d') # UUID | 
-    patched_contact = dripdrop.PatchedContact() # PatchedContact |  (optional)
+    uuid = UUID('38400000-8cf0-11bd-b23e-10b96e4ef00d') # UUID |
+    contact_opt_out_request = dripdrop.ContactOptOutRequest() # ContactOptOutRequest |
+
+    try:
+        # Opt out a contact
+        api_response = api_instance.opt_out_create(uuid, contact_opt_out_request)
+        print("The response of ContactsApi->opt_out_create:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling ContactsApi->opt_out_create: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **uuid** | **UUID**|  |
+ **contact_opt_out_request** | [**ContactOptOutRequest**](ContactOptOutRequest.md)|  |
+
+### Return type
+
+[**PublicContactOptOutResponse**](PublicContactOptOutResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json, application/x-www-form-urlencoded, multipart/form-data
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** |  |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **partial_update**
+> PublicContact partial_update(uuid, patched_public_contact=patched_public_contact)
+
+Patch a contact
+
+Update specific fields on an existing contact.
+
+### Example
+
+* Api Key Authentication (ApiKeyAuth):
+
+```python
+import dripdrop
+from dripdrop.models.patched_public_contact import PatchedPublicContact
+from dripdrop.models.public_contact import PublicContact
+from dripdrop.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.dripdrop.dev
+# See configuration.py for a list of all supported configuration parameters.
+configuration = dripdrop.Configuration(
+    host = "https://api.dripdrop.dev"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: ApiKeyAuth
+configuration.api_key['ApiKeyAuth'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['ApiKeyAuth'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with dripdrop.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = dripdrop.ContactsApi(api_client)
+    uuid = UUID('38400000-8cf0-11bd-b23e-10b96e4ef00d') # UUID |
+    patched_public_contact = dripdrop.PatchedPublicContact() # PatchedPublicContact |  (optional)
 
     try:
         # Patch a contact
-        api_response = api_instance.partial_update(uuid, patched_contact=patched_contact)
+        api_response = api_instance.partial_update(uuid, patched_public_contact=patched_public_contact)
         print("The response of ContactsApi->partial_update:\n")
         pprint(api_response)
     except Exception as e:
@@ -565,12 +652,12 @@ with dripdrop.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **uuid** | **UUID**|  | 
- **patched_contact** | [**PatchedContact**](PatchedContact.md)|  | [optional] 
+ **uuid** | **UUID**|  |
+ **patched_public_contact** | [**PatchedPublicContact**](PatchedPublicContact.md)|  | [optional]
 
 ### Return type
 
-[**Contact**](Contact.md)
+[**PublicContact**](PublicContact.md)
 
 ### Authorization
 
@@ -590,7 +677,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **retrieve**
-> Contact retrieve(uuid)
+> PublicContact retrieve(uuid)
 
 Get a contact
 
@@ -602,7 +689,7 @@ Retrieve a single contact by UUID.
 
 ```python
 import dripdrop
-from dripdrop.models.contact import Contact
+from dripdrop.models.public_contact import PublicContact
 from dripdrop.rest import ApiException
 from pprint import pprint
 
@@ -627,7 +714,7 @@ configuration.api_key['ApiKeyAuth'] = os.environ["API_KEY"]
 with dripdrop.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = dripdrop.ContactsApi(api_client)
-    uuid = UUID('38400000-8cf0-11bd-b23e-10b96e4ef00d') # UUID | 
+    uuid = UUID('38400000-8cf0-11bd-b23e-10b96e4ef00d') # UUID |
 
     try:
         # Get a contact
@@ -645,11 +732,11 @@ with dripdrop.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **uuid** | **UUID**|  | 
+ **uuid** | **UUID**|  |
 
 ### Return type
 
-[**Contact**](Contact.md)
+[**PublicContact**](PublicContact.md)
 
 ### Authorization
 
@@ -669,7 +756,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **update**
-> Contact update(uuid, contact)
+> PublicContact update(uuid, public_contact)
 
 Update a contact
 
@@ -681,7 +768,7 @@ Replace all fields on an existing contact.
 
 ```python
 import dripdrop
-from dripdrop.models.contact import Contact
+from dripdrop.models.public_contact import PublicContact
 from dripdrop.rest import ApiException
 from pprint import pprint
 
@@ -706,12 +793,12 @@ configuration.api_key['ApiKeyAuth'] = os.environ["API_KEY"]
 with dripdrop.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = dripdrop.ContactsApi(api_client)
-    uuid = UUID('38400000-8cf0-11bd-b23e-10b96e4ef00d') # UUID | 
-    contact = dripdrop.Contact() # Contact | 
+    uuid = UUID('38400000-8cf0-11bd-b23e-10b96e4ef00d') # UUID |
+    public_contact = dripdrop.PublicContact() # PublicContact |
 
     try:
         # Update a contact
-        api_response = api_instance.update(uuid, contact)
+        api_response = api_instance.update(uuid, public_contact)
         print("The response of ContactsApi->update:\n")
         pprint(api_response)
     except Exception as e:
@@ -725,12 +812,12 @@ with dripdrop.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **uuid** | **UUID**|  | 
- **contact** | [**Contact**](Contact.md)|  | 
+ **uuid** | **UUID**|  |
+ **public_contact** | [**PublicContact**](PublicContact.md)|  |
 
 ### Return type
 
-[**Contact**](Contact.md)
+[**PublicContact**](PublicContact.md)
 
 ### Authorization
 

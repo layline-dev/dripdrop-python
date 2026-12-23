@@ -163,6 +163,13 @@ paths:
         description: Which field to use when ordering the results.
         schema:
           type: string
+          enum:
+          - created
+          - -created
+          - first_name
+          - -first_name
+          - last_name
+          - -last_name
       - name: page
         required: false
         in: query
@@ -190,7 +197,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/PaginatedContactList'
+                $ref: '#/components/schemas/PaginatedPublicContactList'
           description: ''
     post:
       operationId: contacts_create
@@ -202,13 +209,13 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Contact'
+              $ref: '#/components/schemas/PublicContact'
           application/x-www-form-urlencoded:
             schema:
-              $ref: '#/components/schemas/Contact'
+              $ref: '#/components/schemas/PublicContact'
           multipart/form-data:
             schema:
-              $ref: '#/components/schemas/Contact'
+              $ref: '#/components/schemas/PublicContact'
         required: true
       security:
       - ApiKeyAuth: []
@@ -217,7 +224,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Contact'
+                $ref: '#/components/schemas/PublicContact'
           description: ''
   /v1/contacts/{uuid}/:
     get:
@@ -240,7 +247,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Contact'
+                $ref: '#/components/schemas/PublicContact'
           description: ''
     put:
       operationId: contacts_update
@@ -259,13 +266,13 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Contact'
+              $ref: '#/components/schemas/PublicContact'
           application/x-www-form-urlencoded:
             schema:
-              $ref: '#/components/schemas/Contact'
+              $ref: '#/components/schemas/PublicContact'
           multipart/form-data:
             schema:
-              $ref: '#/components/schemas/Contact'
+              $ref: '#/components/schemas/PublicContact'
         required: true
       security:
       - ApiKeyAuth: []
@@ -274,7 +281,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Contact'
+                $ref: '#/components/schemas/PublicContact'
           description: ''
     patch:
       operationId: contacts_partial_update
@@ -293,13 +300,13 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PatchedContact'
+              $ref: '#/components/schemas/PatchedPublicContact'
           application/x-www-form-urlencoded:
             schema:
-              $ref: '#/components/schemas/PatchedContact'
+              $ref: '#/components/schemas/PatchedPublicContact'
           multipart/form-data:
             schema:
-              $ref: '#/components/schemas/PatchedContact'
+              $ref: '#/components/schemas/PatchedPublicContact'
       security:
       - ApiKeyAuth: []
       responses:
@@ -307,7 +314,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Contact'
+                $ref: '#/components/schemas/PublicContact'
           description: ''
     delete:
       operationId: contacts_destroy
@@ -327,6 +334,46 @@ paths:
       responses:
         '204':
           description: No response body
+  /v1/contacts/{uuid}/opt-out/:
+    post:
+      operationId: contacts_opt_out_create
+      description: |-
+        Manually opt a contact out of email and/or SMS.
+
+        Records an account-wide suppression on the contact's primary email address and/or phone number. The suppression is **address-scoped**: every contact sharing the address is affected, and their active flow enrollments are unsubscribed (per your account's opt-out enrollment handling setting).
+
+        This is **one-way**: there is no API to revoke an opt-out. It is also idempotent — repeating the request reports `already_opted_out`. A contact with no saved address for a requested channel reports `no_address`.
+      summary: Opt out a contact
+      parameters:
+      - in: path
+        name: uuid
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - contacts
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ContactOptOutRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ContactOptOutRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ContactOptOutRequest'
+        required: true
+      security:
+      - ApiKeyAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PublicContactOptOutResponse'
+          description: ''
   /v1/contacts/bulk/:
     post:
       operationId: contacts_bulk_create
@@ -383,6 +430,13 @@ paths:
         description: Which field to use when ordering the results.
         schema:
           type: string
+          enum:
+          - created
+          - -created
+          - first_name
+          - -first_name
+          - last_name
+          - -last_name
       - name: page
         required: false
         in: query
@@ -455,6 +509,13 @@ paths:
         description: Which field to use when ordering the results.
         schema:
           type: string
+          enum:
+          - created
+          - -created
+          - sort_order
+          - -sort_order
+          - display_name
+          - -display_name
       - name: page
         required: false
         in: query
@@ -467,12 +528,6 @@ paths:
         description: Number of results to return per page.
         schema:
           type: integer
-      - name: search
-        required: false
-        in: query
-        description: A search term.
-        schema:
-          type: string
       tags:
       - custom_fields
       security:
@@ -482,7 +537,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/PaginatedCustomFieldDefinitionList'
+                $ref: '#/components/schemas/PaginatedPublicCustomFieldDefinitionList'
           description: ''
     post:
       operationId: custom_fields_create
@@ -494,13 +549,13 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CustomFieldDefinition'
+              $ref: '#/components/schemas/PublicCustomFieldDefinition'
           application/x-www-form-urlencoded:
             schema:
-              $ref: '#/components/schemas/CustomFieldDefinition'
+              $ref: '#/components/schemas/PublicCustomFieldDefinition'
           multipart/form-data:
             schema:
-              $ref: '#/components/schemas/CustomFieldDefinition'
+              $ref: '#/components/schemas/PublicCustomFieldDefinition'
         required: true
       security:
       - ApiKeyAuth: []
@@ -509,7 +564,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/CustomFieldDefinition'
+                $ref: '#/components/schemas/PublicCustomFieldDefinition'
           description: ''
   /v1/custom-fields/{uuid}/:
     get:
@@ -532,7 +587,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/CustomFieldDefinition'
+                $ref: '#/components/schemas/PublicCustomFieldDefinition'
           description: ''
     put:
       operationId: custom_fields_update
@@ -551,13 +606,13 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CustomFieldDefinition'
+              $ref: '#/components/schemas/PublicCustomFieldDefinition'
           application/x-www-form-urlencoded:
             schema:
-              $ref: '#/components/schemas/CustomFieldDefinition'
+              $ref: '#/components/schemas/PublicCustomFieldDefinition'
           multipart/form-data:
             schema:
-              $ref: '#/components/schemas/CustomFieldDefinition'
+              $ref: '#/components/schemas/PublicCustomFieldDefinition'
         required: true
       security:
       - ApiKeyAuth: []
@@ -566,7 +621,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/CustomFieldDefinition'
+                $ref: '#/components/schemas/PublicCustomFieldDefinition'
           description: ''
     patch:
       operationId: custom_fields_partial_update
@@ -585,13 +640,13 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PatchedCustomFieldDefinition'
+              $ref: '#/components/schemas/PatchedPublicCustomFieldDefinition'
           application/x-www-form-urlencoded:
             schema:
-              $ref: '#/components/schemas/PatchedCustomFieldDefinition'
+              $ref: '#/components/schemas/PatchedPublicCustomFieldDefinition'
           multipart/form-data:
             schema:
-              $ref: '#/components/schemas/PatchedCustomFieldDefinition'
+              $ref: '#/components/schemas/PatchedPublicCustomFieldDefinition'
       security:
       - ApiKeyAuth: []
       responses:
@@ -599,7 +654,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/CustomFieldDefinition'
+                $ref: '#/components/schemas/PublicCustomFieldDefinition'
           description: ''
     delete:
       operationId: custom_fields_destroy
@@ -886,69 +941,173 @@ paths:
               schema:
                 $ref: '#/components/schemas/ContactAlreadyExists'
           description: ''
-components:
-  schemas:
-    Contact:
-      type: object
+  /v1/webhook-subscriptions/:
+    get:
+      operationId: webhook_subscriptions_list
+      description: Every webhook subscription on the account, however it was created.
+      summary: List webhook subscriptions
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      tags:
+      - webhooks
+      security:
+      - ApiKeyAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedPublicWebhookSubscriptionList'
+          description: ''
+    post:
+      operationId: webhook_subscriptions_create
+      description: Subscribe a URL to one or more event types. The response contains
+        the signing `secret` — store it now, it is never returned again. Use it to
+        verify the `X-DripDrop-Signature` header on every delivery.
+      summary: Create a webhook subscription
+      tags:
+      - webhooks
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PublicWebhookSubscriptionCreate'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PublicWebhookSubscriptionCreate'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PublicWebhookSubscriptionCreate'
+        required: true
+      security:
+      - ApiKeyAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PublicWebhookSubscriptionCreate'
+          description: ''
+  /v1/webhook-subscriptions/{uuid}/:
+    get:
+      operationId: webhook_subscriptions_retrieve
       description: |-
-        Serializer mixin that adds tag support to any model serializer.
+        Subscribe to account events.
 
-        The target model must have a ManyToManyField named `tags` pointing to tags.Tag.
-
-        Write request format: {"tags": ["<tag-uuid>", ...]}
-        Read response format: {"tags": [{"uuid": "...", "name": "...", ...}, ...]}
-      properties:
-        uuid:
+        No update action: an integration that wants different events unsubscribes and
+        subscribes again, which is also how Zapier's REST Hook lifecycle works. That
+        keeps the signing secret tied to one immutable subscription rather than
+        surviving a change of target URL.
+      summary: Retrieve a webhook subscription
+      parameters:
+      - in: path
+        name: uuid
+        schema:
           type: string
           format: uuid
-          readOnly: true
-        created:
+        required: true
+      tags:
+      - webhooks
+      security:
+      - ApiKeyAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PublicWebhookSubscription'
+          description: ''
+    delete:
+      operationId: webhook_subscriptions_destroy
+      description: Stop delivering events to this URL. Deliveries already queued are
+        dropped.
+      summary: Delete a webhook subscription
+      parameters:
+      - in: path
+        name: uuid
+        schema:
           type: string
-          format: date-time
-          readOnly: true
-        modified:
-          type: string
-          format: date-time
-          readOnly: true
-        first_name:
-          type: string
-          maxLength: 255
-        last_name:
-          type: string
-          nullable: true
-          maxLength: 255
-        primary_email:
-          allOf:
-          - $ref: '#/components/schemas/EmailAddress'
-          nullable: true
-        primary_phone:
-          allOf:
-          - $ref: '#/components/schemas/PhoneNumber'
-          nullable: true
-        custom_fields:
-          type: object
-          additionalProperties: {}
-        tags:
-          type: array
-          items:
-            type: string
-            format: uuid
-          writeOnly: true
-      required:
-      - created
-      - first_name
-      - modified
-      - uuid
+          format: uuid
+        required: true
+      tags:
+      - webhooks
+      security:
+      - ApiKeyAuth: []
+      responses:
+        '204':
+          description: No response body
+  /v1/webhook-subscriptions/event-types/:
+    get:
+      operationId: webhook_subscriptions_event_types_list
+      description: The events this account can subscribe to, with descriptions.
+      summary: List available event types
+      tags:
+      - webhooks
+      security:
+      - ApiKeyAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/PublicEventType'
+          description: ''
+components:
+  schemas:
     ContactAlreadyExists:
       type: object
       properties:
         error:
           type: string
         contact:
-          $ref: '#/components/schemas/Contact'
+          $ref: '#/components/schemas/PublicContact'
       required:
       - contact
       - error
+    ContactOptOutRequest:
+      type: object
+      properties:
+        channels:
+          type: array
+          items:
+            $ref: '#/components/schemas/OptOutChannelEnum'
+          description: Channels to opt the contact out of.
+      required:
+      - channels
+    ContactOptOutResult:
+      type: object
+      description: Per-channel outcome of a manual opt-out; null means the channel
+        was not requested.
+      properties:
+        email:
+          nullable: true
+          allOf:
+          - $ref: '#/components/schemas/WhatsappEnum'
+        sms:
+          nullable: true
+          allOf:
+          - $ref: '#/components/schemas/WhatsappEnum'
+        whatsapp:
+          nullable: true
+          allOf:
+          - $ref: '#/components/schemas/WhatsappEnum'
+      required:
+      - email
+      - sms
+      - whatsapp
     CreateContactAndEnroll:
       type: object
       properties:
@@ -991,74 +1150,13 @@ components:
         message:
           type: string
         contact:
-          $ref: '#/components/schemas/Contact'
+          $ref: '#/components/schemas/PublicContact'
         enrollment:
           $ref: '#/components/schemas/PublicFlowEnrollment'
       required:
       - contact
       - enrollment
       - message
-    CustomFieldDefinition:
-      type: object
-      properties:
-        uuid:
-          type: string
-          format: uuid
-          readOnly: true
-        created:
-          type: string
-          format: date-time
-          readOnly: true
-        modified:
-          type: string
-          format: date-time
-          readOnly: true
-        display_name:
-          type: string
-          description: Human-readable label for the custom field
-          maxLength: 255
-        key:
-          type: string
-          description: Machine-friendly identifier (e.g., 'company_name'). Auto-generated
-            from display name if omitted.
-          maxLength: 255
-        field_type:
-          $ref: '#/components/schemas/FieldTypeEnum'
-        target_model:
-          type: string
-          writeOnly: true
-          description: Target model in 'app_label.model' format (e.g., 'contacts.contact')
-        target_model_display:
-          type: string
-          readOnly: true
-        required:
-          type: boolean
-        description:
-          type: string
-          nullable: true
-        options:
-          nullable: true
-          description: Configuration for the field (e.g., choices for 'choice' type,
-            max_length for 'char')
-        sort_order:
-          type: integer
-          maximum: 2147483647
-          minimum: 0
-        is_archived:
-          type: boolean
-          title: Archived
-        is_in_use:
-          type: boolean
-          readOnly: true
-      required:
-      - created
-      - display_name
-      - field_type
-      - is_in_use
-      - modified
-      - target_model
-      - target_model_display
-      - uuid
     DuplicateCluster:
       type: object
       description: |-
@@ -1160,6 +1258,7 @@ components:
       - 4
       - 5
       - 6
+      - 7
       type: integer
       description: |-
         * `0` - Not Started
@@ -1169,6 +1268,7 @@ components:
         * `4` - Completed
         * `5` - Processing
         * `6` - Unsubscribed
+        * `7` - Replied
     FlowStatusEnum:
       enum:
       - 0
@@ -1224,6 +1324,16 @@ components:
       - create
       type: string
       description: '* `create` - create'
+    OptOutChannelEnum:
+      enum:
+      - email
+      - sms
+      - whatsapp
+      type: string
+      description: |-
+        * `email` - email
+        * `sms` - sms
+        * `whatsapp` - whatsapp
     OutcomeEnum:
       enum:
       - will_create
@@ -1234,52 +1344,6 @@ components:
         * `will_create` - will_create
         * `will_update` - will_update
         * `will_skip` - will_skip
-    PaginatedContactList:
-      type: object
-      required:
-      - count
-      - results
-      properties:
-        count:
-          type: integer
-          example: 123
-        next:
-          type: string
-          nullable: true
-          format: uri
-          example: http://api.example.org/accounts/?page=4
-        previous:
-          type: string
-          nullable: true
-          format: uri
-          example: http://api.example.org/accounts/?page=2
-        results:
-          type: array
-          items:
-            $ref: '#/components/schemas/Contact'
-    PaginatedCustomFieldDefinitionList:
-      type: object
-      required:
-      - count
-      - results
-      properties:
-        count:
-          type: integer
-          example: 123
-        next:
-          type: string
-          nullable: true
-          format: uri
-          example: http://api.example.org/accounts/?page=4
-        previous:
-          type: string
-          nullable: true
-          format: uri
-          example: http://api.example.org/accounts/?page=2
-        results:
-          type: array
-          items:
-            $ref: '#/components/schemas/CustomFieldDefinition'
     PaginatedDuplicateClusterList:
       type: object
       required:
@@ -1303,6 +1367,52 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/DuplicateCluster'
+    PaginatedPublicContactList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/PublicContact'
+    PaginatedPublicCustomFieldDefinitionList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/PublicCustomFieldDefinition'
     PaginatedPublicFlowEnrollmentList:
       type: object
       required:
@@ -1349,7 +1459,30 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/PublicFlow'
-    PatchedContact:
+    PaginatedPublicWebhookSubscriptionList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/PublicWebhookSubscription'
+    PatchedPublicContact:
       type: object
       description: |-
         Serializer mixin that adds tag support to any model serializer.
@@ -1395,7 +1528,7 @@ components:
             type: string
             format: uuid
           writeOnly: true
-    PatchedCustomFieldDefinition:
+    PatchedPublicCustomFieldDefinition:
       type: object
       properties:
         uuid:
@@ -1509,9 +1642,64 @@ components:
         sms_opted_out:
           type: boolean
           readOnly: true
+        whatsapp_opted_out:
+          type: boolean
+          readOnly: true
       required:
       - number
       - sms_opted_out
+      - whatsapp_opted_out
+    PublicContact:
+      type: object
+      description: |-
+        Serializer mixin that adds tag support to any model serializer.
+
+        The target model must have a ManyToManyField named `tags` pointing to tags.Tag.
+
+        Write request format: {"tags": ["<tag-uuid>", ...]}
+        Read response format: {"tags": [{"uuid": "...", "name": "...", ...}, ...]}
+      properties:
+        uuid:
+          type: string
+          format: uuid
+          readOnly: true
+        created:
+          type: string
+          format: date-time
+          readOnly: true
+        modified:
+          type: string
+          format: date-time
+          readOnly: true
+        first_name:
+          type: string
+          maxLength: 255
+        last_name:
+          type: string
+          nullable: true
+          maxLength: 255
+        primary_email:
+          allOf:
+          - $ref: '#/components/schemas/EmailAddress'
+          nullable: true
+        primary_phone:
+          allOf:
+          - $ref: '#/components/schemas/PhoneNumber'
+          nullable: true
+        custom_fields:
+          type: object
+          additionalProperties: {}
+        tags:
+          type: array
+          items:
+            type: string
+            format: uuid
+          writeOnly: true
+      required:
+      - created
+      - first_name
+      - modified
+      - uuid
     PublicContactBulkCreateConflict:
       type: object
       properties:
@@ -1531,7 +1719,7 @@ components:
         contacts:
           type: array
           items:
-            $ref: '#/components/schemas/Contact'
+            $ref: '#/components/schemas/PublicContact'
         on_duplicate:
           $ref: '#/components/schemas/OnDuplicateEnum'
       required:
@@ -1542,7 +1730,7 @@ components:
         created:
           type: array
           items:
-            $ref: '#/components/schemas/Contact'
+            $ref: '#/components/schemas/PublicContact'
         skipped:
           type: array
           items:
@@ -1556,7 +1744,7 @@ components:
         contacts:
           type: array
           items:
-            $ref: '#/components/schemas/Contact'
+            $ref: '#/components/schemas/PublicContact'
       required:
       - contacts
     PublicContactDuplicatePreviewResponse:
@@ -1568,6 +1756,92 @@ components:
             $ref: '#/components/schemas/ImportResolution'
       required:
       - resolutions
+    PublicContactOptOutResponse:
+      type: object
+      properties:
+        results:
+          $ref: '#/components/schemas/ContactOptOutResult'
+        contact:
+          $ref: '#/components/schemas/PublicContact'
+      required:
+      - contact
+      - results
+    PublicCustomFieldDefinition:
+      type: object
+      properties:
+        uuid:
+          type: string
+          format: uuid
+          readOnly: true
+        created:
+          type: string
+          format: date-time
+          readOnly: true
+        modified:
+          type: string
+          format: date-time
+          readOnly: true
+        display_name:
+          type: string
+          description: Human-readable label for the custom field
+          maxLength: 255
+        key:
+          type: string
+          description: Machine-friendly identifier (e.g., 'company_name'). Auto-generated
+            from display name if omitted.
+          maxLength: 255
+        field_type:
+          $ref: '#/components/schemas/FieldTypeEnum'
+        target_model:
+          type: string
+          writeOnly: true
+          description: Target model in 'app_label.model' format (e.g., 'contacts.contact')
+        target_model_display:
+          type: string
+          readOnly: true
+        required:
+          type: boolean
+        description:
+          type: string
+          nullable: true
+        options:
+          nullable: true
+          description: Configuration for the field (e.g., choices for 'choice' type,
+            max_length for 'char')
+        sort_order:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        is_archived:
+          type: boolean
+          title: Archived
+        is_in_use:
+          type: boolean
+          readOnly: true
+      required:
+      - created
+      - display_name
+      - field_type
+      - is_in_use
+      - modified
+      - target_model
+      - target_model_display
+      - uuid
+    PublicEventType:
+      type: object
+      description: The catalog, so an integration can discover what it may subscribe
+        to.
+      properties:
+        event_type:
+          type: string
+        description:
+          type: string
+        included_in_wildcard:
+          type: boolean
+      required:
+      - description
+      - event_type
+      - included_in_wildcard
     PublicFlow:
       type: object
       properties:
@@ -1656,6 +1930,113 @@ components:
       - modified
       - status
       - uuid
+    PublicWebhookSubscription:
+      type: object
+      description: |-
+        A webhook subscription as seen through the public API.
+
+        Narrower than the internal endpoint serializer on purpose: an integration
+        needs to subscribe, list what it subscribed to, and unsubscribe. Health
+        counters and disable reasons belong to the dashboard, which is where a human
+        can act on them.
+      properties:
+        uuid:
+          type: string
+          format: uuid
+          readOnly: true
+        created:
+          type: string
+          format: date-time
+          readOnly: true
+        modified:
+          type: string
+          format: date-time
+          readOnly: true
+        target_url:
+          type: string
+          format: uri
+        description:
+          type: string
+          maxLength: 255
+        event_types:
+          type: array
+          items:
+            type: string
+        api_version:
+          type: string
+          readOnly: true
+        is_active:
+          type: boolean
+          readOnly: true
+      required:
+      - api_version
+      - created
+      - event_types
+      - is_active
+      - modified
+      - target_url
+      - uuid
+    PublicWebhookSubscriptionCreate:
+      type: object
+      description: |-
+        Adds the signing secret, returned exactly once.
+
+        Same contract as API keys, which are shown at creation and never again. This
+        is what lets a Zapier app verify signatures: it stores the secret during
+        performSubscribe. There is deliberately no reveal endpoint on the public API —
+        that action is owner-only on the internal API, and adding a key-authenticated
+        way to re-read a live credential would quietly undo it.
+      properties:
+        uuid:
+          type: string
+          format: uuid
+          readOnly: true
+        created:
+          type: string
+          format: date-time
+          readOnly: true
+        modified:
+          type: string
+          format: date-time
+          readOnly: true
+        target_url:
+          type: string
+          format: uri
+        description:
+          type: string
+          maxLength: 255
+        event_types:
+          type: array
+          items:
+            type: string
+        api_version:
+          type: string
+          readOnly: true
+        is_active:
+          type: boolean
+          readOnly: true
+        secret:
+          type: string
+          readOnly: true
+      required:
+      - api_version
+      - created
+      - event_types
+      - is_active
+      - modified
+      - secret
+      - target_url
+      - uuid
+    WhatsappEnum:
+      enum:
+      - opted_out
+      - already_opted_out
+      - no_address
+      type: string
+      description: |-
+        * `opted_out` - opted_out
+        * `already_opted_out` - already_opted_out
+        * `no_address` - no_address
   securitySchemes:
     ApiKeyAuth:
       type: apiKey

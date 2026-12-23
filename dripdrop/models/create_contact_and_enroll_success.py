@@ -19,7 +19,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, StrictStr
 from typing import Any, ClassVar, Dict, List
-from dripdrop.models.contact import Contact
+from dripdrop.models.public_contact import PublicContact
 from dripdrop.models.public_flow_enrollment import PublicFlowEnrollment
 from typing import Optional, Set
 from typing_extensions import Self
@@ -29,7 +29,7 @@ class CreateContactAndEnrollSuccess(BaseModel):
     CreateContactAndEnrollSuccess
     """ # noqa: E501
     message: StrictStr
-    contact: Contact
+    contact: PublicContact
     enrollment: PublicFlowEnrollment
     __properties: ClassVar[List[str]] = ["message", "contact", "enrollment"]
 
@@ -91,7 +91,7 @@ class CreateContactAndEnrollSuccess(BaseModel):
 
         _obj = cls.model_validate({
             "message": obj.get("message"),
-            "contact": Contact.from_dict(obj["contact"]) if obj.get("contact") is not None else None,
+            "contact": PublicContact.from_dict(obj["contact"]) if obj.get("contact") is not None else None,
             "enrollment": PublicFlowEnrollment.from_dict(obj["enrollment"]) if obj.get("enrollment") is not None else None
         })
         return _obj

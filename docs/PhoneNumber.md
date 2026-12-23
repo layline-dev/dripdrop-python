@@ -5,8 +5,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**number** | **str** |  | 
-**sms_opted_out** | **bool** |  | [readonly] 
+**number** | **str** |  |
+**sms_opted_out** | **bool** |  | [readonly]
+**whatsapp_opted_out** | **bool** |  | [readonly]
 
 ## Example
 
@@ -26,5 +27,4 @@ phone_number_dict = phone_number_instance.to_dict()
 phone_number_from_dict = PhoneNumber.from_dict(phone_number_dict)
 ```
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
-
 
