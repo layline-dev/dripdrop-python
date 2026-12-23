@@ -89,10 +89,6 @@ with dripdrop.ApiClient(configuration) as api_client:
 
 ```
 
-## Sales Ops integration
-
-See [the verified-lead integration example](docs/SalesOps.md) for duplicate preview and bulk import, create-and-enroll with custom fields, enrollment status lookup, suppression reconciliation, one-way opt-out, and webhook subscription lifecycle. It also documents current public API gaps and generated-model request limitations.
-
 ## Documentation for API Endpoints
 
 All URIs are relative to *https://api.dripdrop.dev*

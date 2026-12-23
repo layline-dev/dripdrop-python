@@ -1,4 +1,4 @@
-"""Offline wire-contract checks for the Sales Ops public API operations."""
+"""Offline checks of the requests built for contact, enrollment, opt-out and webhook operations."""
 
 from uuid import UUID
 
@@ -19,7 +19,7 @@ def test_contact_and_enrollment_requests_use_public_routes():
         contacts = dripdrop.ContactsApi(client)
         flows = dripdrop.FlowsApi(client)
         enrollments = dripdrop.EnrollmentsApi(client)
-        lead = dripdrop.PublicContact.model_construct(
+        contact = dripdrop.PublicContact.model_construct(
             first_name="Example",
             primary_email=dripdrop.EmailAddress.model_construct(email="example@example.org"),
         )
@@ -27,7 +27,7 @@ def test_contact_and_enrollment_requests_use_public_routes():
             contacts,
             "bulk_create",
             public_contact_bulk_create_request=dripdrop.PublicContactBulkCreateRequest(
-                contacts=[lead], on_duplicate="skip"
+                contacts=[contact], on_duplicate="skip"
             ),
         )
         assert (method, url) == ("POST", "https://api.dripdrop.dev/v1/contacts/bulk/")
@@ -39,12 +39,12 @@ def test_contact_and_enrollment_requests_use_public_routes():
             "create_contact_and_enroll_create",
             uuid=UUID_SAMPLE,
             create_contact_and_enroll=dripdrop.CreateContactAndEnroll(
-                first_name="Example", email="example@example.org", custom_fields={"source": "sales"}
+                first_name="Example", email="example@example.org", custom_fields={"source": "website"}
             ),
         )
         assert method == "POST"
         assert url.endswith(f"/v1/flows/{UUID_SAMPLE}/create-contact-and-enroll/")
-        assert body["custom_fields"] == {"source": "sales"}
+        assert body["custom_fields"] == {"source": "website"}
         method, url, _, _, query = _request(enrollments, "list", contact_uuid=str(UUID_SAMPLE), flow_uuid=None, ordering=None, page=None, page_size=None)
         assert method == "GET"
         assert url == f"https://api.dripdrop.dev/v1/enrollments/?contact_uuid={UUID_SAMPLE}"
